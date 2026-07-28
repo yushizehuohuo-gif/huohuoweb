@@ -4,6 +4,8 @@
 
 线上地址：https://yushizehuohuo-gif.github.io/huohuoweb/
 
+网站改版素材请放入 [`materials/`](./materials/README.md)。原始素材默认不会进入 Git；确认可公开并完成处理后，再进入 `public/media/`。
+
 ## 技术栈
 
 - Next.js 16 App Router
