@@ -13,14 +13,14 @@ import {
   getWorkBySlug,
   getWorkSlugs,
 } from "@/lib/works";
-import LowTemperatureRoom from "../../../../content/works/low-temperature-room.mdx";
-import QVersionDota2 from "../../../../content/works/q-version-dota2.mdx";
-import VisualLanguage2025 from "../../../../content/works/visual-language-2025.mdx";
+import Boommunity from "../../../../content/works/boommunity.mdx";
+import Dota2Community from "../../../../content/works/dota2-community.mdx";
+import Dota2Visual from "../../../../content/works/dota2-visual.mdx";
 
 const mdxModules: Record<string, ComponentType> = {
-  "low-temperature-room": LowTemperatureRoom,
-  "q-version-dota2": QVersionDota2,
-  "visual-language-2025": VisualLanguage2025,
+  boommunity: Boommunity,
+  "dota2-community": Dota2Community,
+  "dota2-visual": Dota2Visual,
 };
 
 type WorkPageProps = {
@@ -41,19 +41,25 @@ export async function generateMetadata({
   const work = await getWorkBySlug(slug);
   if (!work) return { title: "Not Found" };
 
+  const url = `https://yushizehuohuo-gif.github.io/huohuoweb/works/${work.slug}/`;
+
   return {
     title: work.title,
     description: work.description,
-    alternates: {
-      canonical: `https://yushizehuohuo-gif.github.io/huohuoweb/works/${work.slug}/`,
-    },
+    alternates: { canonical: url },
     openGraph: {
-      title: `${work.title} | HuoHuoOvO`,
+      title: `${work.title} | 俞世泽`,
       description: work.description,
       type: "article",
-      url: `https://yushizehuohuo-gif.github.io/huohuoweb/works/${work.slug}/`,
-      ...(work.coverExists && {
-        images: [{ url: work.cover, alt: work.title }],
+      url,
+      ...(work.coverExists &&
+        work.cover && {
+          images: [{ url: work.cover, alt: work.title }],
+        }),
+      ...(!work.coverExists && {
+        images: [
+          "https://yushizehuohuo-gif.github.io/huohuoweb/og.png",
+        ],
       }),
     },
   };
@@ -67,13 +73,12 @@ export default async function WorkPage({ params }: WorkPageProps) {
   const works = await getAllWorks();
   const currentIndex = works.findIndex((item) => item.slug === slug);
   const previousWork = currentIndex > 0 ? works[currentIndex - 1] : null;
-  const nextWork = currentIndex < works.length - 1 ? works[currentIndex + 1] : null;
-
+  const nextWork =
+    currentIndex < works.length - 1 ? works[currentIndex + 1] : null;
   const MdxContent = mdxModules[slug];
+
   if (!MdxContent) {
-    throw new Error(
-      `MDX module not found for slug: ${slug}. Add import to page.tsx.`,
-    );
+    throw new Error(`MDX module not found for slug: ${slug}`);
   }
 
   return (
@@ -83,90 +88,78 @@ export default async function WorkPage({ params }: WorkPageProps) {
       <main
         id="main-content"
         tabIndex={-1}
-        className="relative z-10 overflow-x-clip px-6 pb-16 pt-28 md:px-10 md:pt-32 lg:px-16"
+        className="page-shell relative z-10 overflow-x-clip"
       >
         <article className="mx-auto max-w-[1240px]">
-          <header className="mb-10 md:mb-16">
-            <Link
-              href="/works/"
-              className="font-display text-sm text-muted transition-colors hover:text-ink focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent focus-visible:outline-offset-4"
-            >
-              ← Works
-            </Link>
+          <header className="case-header">
+            <div>
+              <Link href="/works/" className="back-link">
+                ← 全部工作
+              </Link>
+              <p className="micro-meta mt-8 text-muted">
+                {work.period} / {formatWorkStatus(work.status)}
+              </p>
+            </div>
 
-            <h1 className="mt-8 font-display text-4xl font-bold leading-tight text-ink md:text-5xl lg:text-6xl">
-              {work.title}
-            </h1>
-
-            <div className="micro-meta mt-6 flex flex-wrap items-baseline gap-3 text-muted sm:gap-4">
-              <span>{work.year}</span>
-              <span aria-hidden="true">·</span>
-              <span>{formatWorkType(work.type)}</span>
-              <span aria-hidden="true">·</span>
-              <span>{formatWorkStatus(work.status)}</span>
-              {work.role && (
-                <>
-                  <span aria-hidden="true">·</span>
-                  <span>{work.role}</span>
-                </>
-              )}
+            <div>
+              <p className="eyebrow eyebrow-accent">
+                {formatWorkType(work.type)}
+              </p>
+              <h1>{work.title}</h1>
+              <p className="case-header__description">{work.description}</p>
             </div>
           </header>
 
-          {work.coverExists ? (
-            <div className="mb-10 md:mb-16">
-              {/* eslint-disable-next-line @next/next/no-img-element -- Static export uses native images for work covers. */}
-              <img
-                src={work.cover}
-                alt=""
-                className="block w-full"
-                style={{ aspectRatio: "16 / 10", objectFit: "cover" }}
-              />
+          {work.coverExists && work.cover ? (
+            <div className="case-cover">
+              {/* eslint-disable-next-line @next/next/no-img-element -- Static export uses native images for optional project assets. */}
+              <img src={work.cover} alt="" />
             </div>
           ) : (
-            <div className="mb-10 md:mb-16">
+            <div className="case-cover">
               <WorkCover work={work} />
             </div>
           )}
 
-          <div className="mx-auto max-w-[720px]">
+          <div className="case-facts">
+            <div>
+              <span>Period</span>
+              <strong>{work.period}</strong>
+            </div>
+            <div>
+              <span>Role</span>
+              <strong>{work.role}</strong>
+            </div>
+            <div>
+              <span>Status</span>
+              <strong>{formatWorkStatus(work.status)}</strong>
+            </div>
+            <div>
+              <span>Focus</span>
+              <strong>{work.tags.join(" / ")}</strong>
+            </div>
+          </div>
+
+          <div className="case-body">
             <MdxContent />
           </div>
 
-          <div className="mx-auto mt-16 max-w-[720px] border-t border-rule pt-8">
-            <Link
-              href="/works/"
-              className="font-display text-sm text-muted transition-colors hover:text-ink focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent focus-visible:outline-offset-4"
-            >
-              ← Back to Works
-            </Link>
-          </div>
-
-          <nav
-            aria-label="Adjacent works"
-            className="mx-auto mt-16 grid max-w-[960px] gap-px border border-rule bg-rule sm:grid-cols-2"
-          >
+          <nav aria-label="相邻项目" className="content-pagination">
             {previousWork ? (
-              <Link
-                href={`/works/${previousWork.slug}/`}
-                className="work-pagination-link bg-paper"
-              >
-                <span className="eyebrow eyebrow-muted">Previous work</span>
-                <span>{previousWork.title}</span>
+              <Link href={`/works/${previousWork.slug}/`}>
+                <span>上一个项目</span>
+                <strong>{previousWork.title}</strong>
               </Link>
             ) : (
-              <span className="hidden bg-paper sm:block" aria-hidden="true" />
+              <span aria-hidden="true" />
             )}
             {nextWork ? (
-              <Link
-                href={`/works/${nextWork.slug}/`}
-                className="work-pagination-link bg-paper sm:text-right"
-              >
-                <span className="eyebrow eyebrow-muted">Next work</span>
-                <span>{nextWork.title}</span>
+              <Link href={`/works/${nextWork.slug}/`}>
+                <span>下一个项目</span>
+                <strong>{nextWork.title}</strong>
               </Link>
             ) : (
-              <span className="hidden bg-paper sm:block" aria-hidden="true" />
+              <span aria-hidden="true" />
             )}
           </nav>
         </article>

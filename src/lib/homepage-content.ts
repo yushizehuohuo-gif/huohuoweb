@@ -1,26 +1,34 @@
 export type CoverCopy = {
   name: string;
+  chineseName: string;
   handle: string;
   anchor: string;
-  helper: string;
-  annotation: string;
-  imageSrc: string;
+  fields: string[];
 };
 
-export type IndexEntry = {
-  id: string;
+export type HeroLink = {
   label: string;
   title: string;
+  href: string;
+};
+
+export type NowEntry = {
+  label: string;
+  title: string;
+  status: string;
   description: string;
-  details: string[];
   href: string;
 };
 
 export type WorkTrace = {
-  label: string;
+  number: string;
+  period: string;
   title: string;
+  role: string;
   description: string;
-  meta: string;
+  tags: string[];
+  href: string;
+  visual: "signals" | "community" | "characters";
 };
 
 export type ToolFootnote = {
@@ -30,77 +38,80 @@ export type ToolFootnote = {
 
 export const coverCopy: CoverCopy = {
   name: "YUSHIZE",
-  handle: "HuoHuoOvO",
+  chineseName: "俞世泽",
+  handle: "HuoHuoOvO / 火火",
   anchor: "一些低温燃烧的东西",
-  helper: "我做游戏社区与内容，也用 AI 和视觉工具改进工作方法。",
-  annotation:
-    "Community work, AI workflows, visual practice, and personal writing.",
-  imageSrc: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/home/cover-field.svg`,
+  fields: ["工作", "图像", "文字", "工具"],
 };
 
-export const personalIndex: IndexEntry[] = [
+export const heroLinks: HeroLink[] = [
+  { label: "01", title: "WORK", href: "#work" },
+  { label: "02", title: "VISUAL", href: "/visual/" },
+  { label: "03", title: "NOTES", href: "/notes/" },
+  { label: "04", title: "ABOUT", href: "/about/" },
+];
+
+export const nowEntries: NowEntry[] = [
   {
-    id: "who",
     label: "01",
-    title: "About / 关于",
-    description: "我是 YUSHIZE，也叫火火。做游戏社区、内容运营与工具实践。",
-    details: ["YUSHIZE", "HuoHuoOvO", "community & content"],
-    href: "#index",
+    title: "Boommunity",
+    status: "In progress",
+    description: "整理玩家反馈，把分散讨论变成议题、证据与后续动作。",
+    href: "/works/boommunity/",
   },
   {
-    id: "work",
     label: "02",
-    title: "Community / 社区",
-    description: "整理玩家反馈，连接内容策划、创作者生态与社区判断。",
-    details: ["Boommunity", "DOTA2", "player signals"],
-    href: "#work",
+    title: "DOTA2 / TI",
+    status: "Ongoing",
+    description: "社区内容、活动传播、创作者合作与玩家反馈。",
+    href: "/works/dota2-community/",
   },
   {
-    id: "visual",
     label: "03",
-    title: "Visual / 视觉",
-    description: "用图像、排版和视觉系统，为内容找到准确表达。",
-    details: ["image making", "typography", "visual systems"],
-    href: "#visual",
+    title: "HuoHuoOvO",
+    status: "Building",
+    description: "持续整理工作、图像与从大学留到现在的文字。",
+    href: "/about/",
   },
   {
-    id: "notes",
     label: "04",
-    title: "Notes / 文字",
-    description: "九篇从大学留到现在的旧文，关于关系、情绪与成长。",
-    details: ["9 essays", "2015—now", "memory & emotion"],
-    href: "/notes/",
-  },
-  {
-    id: "archive",
-    label: "05",
-    title: "Archive / 作品",
-    description: "公开作品、视觉研究和持续进行中的项目。",
-    details: ["selected works", "visual studies", "project notes"],
-    href: "/works/",
+    title: "AI workflow",
+    status: "Testing",
+    description: "让研究、修改与复盘共享同一份上下文。",
+    href: "/about/#tools",
   },
 ];
 
 export const workTraces: WorkTrace[] = [
   {
-    label: "2026",
+    number: "01",
+    period: "2026—",
     title: "Boommunity",
-    description: "把评论与社区讨论整理成议题、证据和行动，让判断可以回看。",
-    meta: "feedback / evidence / action",
+    role: "Community product / Method",
+    description: "面向游戏社区反馈的整理方法与工具实践。",
+    tags: ["Feedback", "Evidence", "Action"],
+    href: "/works/boommunity/",
+    visual: "signals",
   },
   {
-    label: "2025-2026",
-    title: "DOTA2 社区与内容运营",
-    description:
-      "连接官方发布、活动传播、创作者合作与玩家反馈，观察内容之后的社区反应。",
-    meta: "publishing / creators / community response",
+    number: "02",
+    period: "2025—2026",
+    title: "DOTA2 社区与内容工作",
+    role: "Community / Content",
+    description: "官方内容、活动传播、创作者合作与社区反馈。",
+    tags: ["Publishing", "Events", "Community"],
+    href: "/works/dota2-community/",
+    visual: "community",
   },
   {
-    label: "Ongoing",
-    title: "AI Agent 工作流",
-    description:
-      "连接 Obsidian、ChatGPT、Codex 与 Hermes，让研究、修改和复盘共享上下文。",
-    meta: "context / collaboration / delivery",
+    number: "03",
+    period: "2025—",
+    title: "DOTA2 角色与视觉项目",
+    role: "Character / Visual",
+    description: "角色、饰品、活动视觉与创作过程的阶段整理。",
+    tags: ["Characters", "Items", "Posters"],
+    href: "/works/dota2-visual/",
+    visual: "characters",
   },
 ];
 

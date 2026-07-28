@@ -1,73 +1,79 @@
-import type { CoverCopy, IndexEntry } from "@/lib/homepage-content";
+import Link from "next/link";
+import type { CoverCopy, HeroLink } from "@/lib/homepage-content";
 import HeroPointerInteraction from "./hero-pointer-interaction";
 import TextPattern from "./text-pattern";
 
 export default function CoverHero({
   copy,
-  index,
+  links,
 }: {
   copy: CoverCopy;
-  index: IndexEntry[];
+  links: HeroLink[];
 }) {
   return (
     <section
       id="cover"
       aria-labelledby="cover-title"
-      className="cover-shell relative overflow-hidden bg-paper px-5 pb-10 pt-24 text-ink sm:px-8 md:min-h-screen md:px-10 md:pb-12 md:pt-28 lg:px-16"
+      className="cover-shell relative overflow-hidden bg-paper px-5 pb-8 pt-24 text-ink sm:px-8 md:min-h-screen md:px-10 md:pb-10 md:pt-28 lg:px-16"
     >
       <HeroPointerInteraction />
       <TextPattern className="cover-pattern" />
 
-      <div className="relative z-10 mx-auto flex min-h-[calc(100vh-8.5rem)] max-w-[1480px] flex-col justify-end gap-14 md:min-h-[calc(100vh-9.5rem)]">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.62fr)_minmax(320px,0.38fr)] lg:items-end">
-          <div className="max-w-[960px]">
-            <p className="eyebrow eyebrow-muted hero-reveal hero-reveal--0">
-              Community / Systems / Visuals / Notes
+      <div className="relative z-10 mx-auto flex min-h-[calc(100svh-8rem)] max-w-[1480px] flex-col justify-end">
+        <div className="hero-reveal hero-reveal--0 mb-auto flex items-start justify-between gap-6 border-t border-rule pt-4">
+          <p className="eyebrow eyebrow-accent">{copy.chineseName}</p>
+          <p className="micro-meta max-w-[16rem] text-right text-muted">
+            {copy.fields.join(" / ")}
+          </p>
+        </div>
+
+        <div className="pb-10 pt-24 md:pb-14">
+          <h1
+            id="cover-title"
+            className="hero-reveal hero-reveal--1 font-display text-[clamp(4.4rem,13vw,12.5rem)] font-medium leading-[0.76] tracking-[-0.065em] text-ink"
+          >
+            {copy.name}
+          </h1>
+
+          <div className="mt-8 grid gap-8 md:grid-cols-[0.38fr_0.62fr] md:items-end">
+            <p className="hero-reveal hero-reveal--2 font-display text-sm text-deep">
+              {copy.handle}
             </p>
-
-            <h1
-              id="cover-title"
-              className="hero-reveal hero-reveal--1 mt-8 font-display text-[clamp(4rem,10vw,10.5rem)] font-medium leading-[0.88] text-ink"
-            >
-              <span className="block">{copy.name}</span>
-              <span className="mt-4 block font-cjk text-[clamp(1.25rem,2.4vw,2rem)] font-normal leading-tight text-deep">
-                {copy.handle} / 火火
-              </span>
-            </h1>
-
-            <p className="hero-reveal hero-reveal--2 mt-10 font-cjk text-[clamp(2rem,4.2vw,4.8rem)] font-normal leading-[1.08] text-ink md:whitespace-nowrap">
+            <p className="hero-reveal hero-reveal--3 font-cjk text-[clamp(1.8rem,4.5vw,4.8rem)] font-medium leading-[1.06] text-ink md:text-right">
               {copy.anchor}
             </p>
-
-            <p className="hero-reveal hero-reveal--3 mt-6 max-w-[42rem] font-cjk text-base leading-8 text-deep md:text-lg">
-              {copy.helper}
-            </p>
           </div>
-
-          <aside className="hero-reveal hero-reveal--4 max-w-[27rem] border-t border-rule pt-5 lg:ml-auto">
-            <p className="eyebrow eyebrow-accent">
-              HuoHuo Field Notes
-            </p>
-            <p className="mt-4 text-sm leading-7 text-muted">{copy.annotation}</p>
-            <p className="mt-8 font-cjk text-sm leading-7 text-deep">
-              社区内容、玩家反馈、AI 工作流、视觉实验与个人写作。
-            </p>
-          </aside>
         </div>
 
         <nav
-          aria-label="Homepage index"
-          className="hero-reveal hero-reveal--5 cover-index grid border-y border-rule md:grid-cols-5"
+          aria-label="首页入口"
+          className="hero-reveal hero-reveal--4 cover-index grid border-y border-rule sm:grid-cols-2 lg:grid-cols-4"
         >
-          {index.slice(0, 5).map((item) => (
-            <a key={item.id} href={item.href} className="cover-index-link group">
-              <span className="micro-meta text-muted">{item.label}</span>
-              <span className="font-display text-lg font-medium text-ink">
-                {item.title}
-              </span>
-              <span className="cover-index-line" />
-            </a>
-          ))}
+          {links.map((item) => {
+            const content = (
+              <>
+                <span className="micro-meta text-muted">{item.label}</span>
+                <span className="font-display text-lg font-medium text-ink">
+                  {item.title}
+                </span>
+                <span className="cover-index-line" />
+              </>
+            );
+
+            return item.href.startsWith("#") ? (
+              <a key={item.href} href={item.href} className="cover-index-link">
+                {content}
+              </a>
+            ) : (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="cover-index-link"
+              >
+                {content}
+              </Link>
+            );
+          })}
         </nav>
       </div>
     </section>

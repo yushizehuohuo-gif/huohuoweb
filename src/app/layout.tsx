@@ -30,11 +30,12 @@ export const metadata: Metadata = {
     template: "%s | HuoHuoOvO",
   },
   applicationName: "HuoHuoOvO",
-  creator: "YUSHIZE",
+  creator: "俞世泽 / YUSHIZE",
   category: "portfolio",
   keywords: [
     "HuoHuoOvO",
     "YUSHIZE",
+    "俞世泽",
     "游戏社区",
     "内容运营",
     "玩家反馈",
@@ -44,12 +45,35 @@ export const metadata: Metadata = {
     "field notes",
   ],
   description:
-    "YUSHIZE（火火）的个人网站：游戏社区与内容工作、AI 工作流、视觉实验与个人写作。",
+    "俞世泽（火火）的个人网站：游戏社区与内容工作、视觉实践、AI 工作流与个人写作。",
+  openGraph: {
+    type: "website",
+    locale: "zh_CN",
+    siteName: "HuoHuoOvO",
+    title: "俞世泽 / YUSHIZE / HuoHuoOvO",
+    description:
+      "游戏社区与内容工作、视觉实践、AI 工作流与个人写作。",
+    images: [
+      {
+        url: "https://yushizehuohuo-gif.github.io/huohuoweb/og.png",
+        width: 1730,
+        height: 909,
+        alt: "俞世泽 / YUSHIZE / HuoHuoOvO",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "俞世泽 / YUSHIZE / HuoHuoOvO",
+    description:
+      "游戏社区与内容工作、视觉实践、AI 工作流与个人写作。",
+    images: ["https://yushizehuohuo-gif.github.io/huohuoweb/og.png"],
+  },
 };
 
 export const viewport: Viewport = {
   colorScheme: "light",
-  themeColor: "#f3f3ef",
+  themeColor: "#f1f0eb",
 };
 
 export default function RootLayout({

@@ -24,5 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${BASE_URL}/notes/${slug}/`,
       priority: 0.6,
     })),
+    { url: `${BASE_URL}/visual/`, priority: 0.7 },
+    { url: `${BASE_URL}/about/`, priority: 0.7 },
   ];
 }

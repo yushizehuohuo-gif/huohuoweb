@@ -1,6 +1,6 @@
 # HuoHuoOvO
 
-个人网站与作品索引。方向是低温科技杂志式的个人档案：游戏社区、AI 工作流、视觉系统、笔记和公开作品放在同一个安静的索引里。
+俞世泽（YUSHIZE / HuoHuoOvO / 火火）的个人网站，收录游戏社区与内容工作、视觉实践、AI 工作流和个人写作。
 
 线上地址：https://yushizehuohuo-gif.github.io/huohuoweb/
 
@@ -22,8 +22,11 @@
 - `src/lib/`：内容读取、排序和 frontmatter 校验
 - `content/works/`：作品 MDX
 - `content/notes/`：笔记 MDX
+- `materials/`：原始素材整理区，默认不进入 Git
 - `docs/`：设计、实现和任务文档
 - `public/`：静态资源
+
+当前公开页面包括首页、工作、视觉档案、Notes、About，以及 3 个工作子页面和 9 个文章子页面。
 
 ## 本地开发
 
