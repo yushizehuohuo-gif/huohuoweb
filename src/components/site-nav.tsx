@@ -4,87 +4,52 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const navigationItems = [
-  { href: "/#index", label: "INDEX" },
-  { href: "/#work", label: "WORKS" },
-  { href: "/#visual", label: "VISUAL", secondary: true },
+  { href: "/works/", label: "WORK" },
+  { href: "/visual/", label: "VISUAL" },
   { href: "/notes/", label: "NOTES" },
+  { href: "/about/", label: "ABOUT" },
 ] as const;
 
 function normalizePath(path: string) {
-  const [pathname] = path.split("#");
-
-  if (path === "/") {
-    return path;
-  }
-
-  return pathname.replace(/\/+$/, "") || "/";
+  return path.replace(/\/+$/, "") || "/";
 }
 
 export default function SiteNav() {
   const pathname = usePathname();
   const currentPath = normalizePath(pathname);
-  const isArchiveActive =
-    currentPath === "/works" || currentPath.startsWith("/works/");
 
   return (
-    <header className="site-topbar fixed inset-x-0 top-0 z-20 px-5 py-5 sm:px-8 md:px-10 lg:px-12">
+    <header className="site-topbar fixed inset-x-0 top-0 z-20 px-5 py-5 sm:px-8 md:px-10 lg:px-16">
       <a className="skip-link" href="#main-content">
-        Skip to content
+        跳到主要内容
       </a>
       <nav
-        aria-label="Primary navigation"
-        className="grid grid-cols-[1fr_auto_1fr] items-start gap-4 font-display text-xs leading-none text-muted"
+        aria-label="主要导航"
+        className="mx-auto flex max-w-[1480px] items-start justify-between gap-5"
       >
-        <Link
-          href="/"
-          className="site-topbar-link inline-flex justify-self-start text-ink"
-          aria-label="HuoHuoOvO home"
-        >
-          HuoHuo/
+        <Link href="/" className="site-mark" aria-label="HuoHuoOvO 首页">
+          <span>火火</span>
+          <span>HUOHUO</span>
         </Link>
 
-        <Link
-          href="/#archive"
-          className="site-topbar-link hidden justify-self-center sm:inline-flex"
-        >
-          OPEN
-        </Link>
-
-        <div className="flex flex-wrap justify-end gap-x-5 gap-y-2">
+        <div className="site-nav-links">
           {navigationItems.map((item) => {
-            const isHashLink = item.href.includes("#");
             const itemPath = normalizePath(item.href);
             const isActive =
-              !isHashLink &&
-              (currentPath === itemPath || currentPath.startsWith(`${itemPath}/`));
+              currentPath === itemPath ||
+              currentPath.startsWith(`${itemPath}/`);
 
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
-                className={[
-                  "site-topbar-link inline-flex",
-                  "secondary" in item && item.secondary
-                    ? "site-topbar-secondary"
-                    : "",
-                  isActive ? "text-ink" : "",
-                ].join(" ")}
+                className={isActive ? "is-active" : undefined}
               >
                 {item.label}
               </Link>
             );
           })}
-          <Link
-            href="/works/"
-            aria-current={isArchiveActive ? "page" : undefined}
-            className={[
-              "site-topbar-link inline-flex",
-              isArchiveActive ? "text-accent" : "text-ink",
-            ].join(" ")}
-          >
-            ARCHIVE
-          </Link>
         </div>
       </nav>
     </header>

@@ -3,32 +3,29 @@ import { join } from "path";
 import matter from "gray-matter";
 import { z } from "zod";
 
-// --- Types ---
-
-export const workTypeEnum = z.enum([
-  "game",
-  "visual",
-  "experiment",
-  "writing",
-  "other",
-]);
+export const workTypeEnum = z.enum(["product", "community", "visual"]);
 export type WorkType = z.infer<typeof workTypeEnum>;
 
-export const workStatusEnum = z.enum(["completed", "in-progress", "archived"]);
+export const workStatusEnum = z.enum(["ongoing", "selected", "completed"]);
 export type WorkStatus = z.infer<typeof workStatusEnum>;
 
+export const workVisualEnum = z.enum([
+  "signals",
+  "community",
+  "characters",
+]);
+export type WorkVisual = z.infer<typeof workVisualEnum>;
+
 const workTypeLabels: Record<WorkType, string> = {
-  game: "Game",
-  visual: "Visual",
-  experiment: "Experiment",
-  writing: "Writing",
-  other: "Other",
+  product: "产品与方法",
+  community: "社区与内容",
+  visual: "角色与视觉",
 };
 
 const workStatusLabels: Record<WorkStatus, string> = {
-  completed: "Completed",
-  "in-progress": "In progress",
-  archived: "Archived",
+  ongoing: "进行中",
+  selected: "持续整理",
+  completed: "已完成",
 };
 
 export function formatWorkType(type: WorkType) {
@@ -46,12 +43,15 @@ export const workSchema = z.object({
     .min(1)
     .regex(/^[a-z0-9-]+$/, "slug must be URL-safe lowercase with hyphens"),
   year: z.number().int().min(2000).max(2100),
+  period: z.string().min(1),
   type: workTypeEnum,
   description: z.string().min(1).max(200),
-  cover: z.string().min(1).startsWith("/", "cover must start with /"),
+  cover: z.string().startsWith("/", "cover must start with /").optional(),
   status: workStatusEnum,
   order: z.number().int(),
-  role: z.string().optional(),
+  role: z.string().min(1),
+  tags: z.array(z.string().min(1)).min(2).max(6),
+  visual: workVisualEnum,
 });
 
 export type Work = z.infer<typeof workSchema> & {
@@ -59,12 +59,10 @@ export type Work = z.infer<typeof workSchema> & {
   coverExists: boolean;
 };
 
-// --- Content directory ---
-
 const WORKS_DIR = join(process.cwd(), "content", "works");
 
-async function publicAssetExists(publicPath: string): Promise<boolean> {
-  if (!publicPath.startsWith("/")) {
+async function publicAssetExists(publicPath?: string): Promise<boolean> {
+  if (!publicPath?.startsWith("/")) {
     return false;
   }
 
@@ -76,8 +74,6 @@ async function publicAssetExists(publicPath: string): Promise<boolean> {
   }
 }
 
-// --- Loader functions ---
-
 let worksCache: Work[] | null = null;
 
 export async function getAllWorks(): Promise<Work[]> {
@@ -85,15 +81,13 @@ export async function getAllWorks(): Promise<Work[]> {
 
   const filenames = await readdir(WORKS_DIR);
   const mdxFiles = filenames.filter((fileName) => fileName.endsWith(".mdx"));
-
   const works: Work[] = [];
 
   for (const file of mdxFiles) {
-    const filePath = join(WORKS_DIR, file);
-    const raw = await readFile(filePath, "utf-8");
+    const raw = await readFile(join(WORKS_DIR, file), "utf-8");
     const { data } = matter(raw);
-
     const parsed = workSchema.safeParse(data);
+
     if (!parsed.success) {
       const errors = parsed.error.issues
         .map((issue) => `  - ${issue.path.join(".")}: ${issue.message}`)
@@ -109,9 +103,14 @@ export async function getAllWorks(): Promise<Work[]> {
   }
 
   const slugs = works.map((work) => work.slug);
-  const dupes = slugs.filter((slug, index) => slugs.indexOf(slug) !== index);
-  if (dupes.length > 0) {
-    throw new Error(`Duplicate slugs found: ${[...new Set(dupes)].join(", ")}`);
+  const duplicates = slugs.filter(
+    (slug, index) => slugs.indexOf(slug) !== index,
+  );
+
+  if (duplicates.length > 0) {
+    throw new Error(
+      `Duplicate slugs found: ${[...new Set(duplicates)].join(", ")}`,
+    );
   }
 
   works.sort((a, b) => {

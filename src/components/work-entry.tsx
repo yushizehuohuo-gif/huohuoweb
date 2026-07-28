@@ -6,36 +6,6 @@ import {
   type Work,
 } from "@/lib/works";
 
-function WorkMeta({ work }: { work: Work }) {
-  return (
-    <div className="micro-meta mb-3 flex items-baseline gap-3 text-muted sm:gap-4">
-      <span>{work.year}</span>
-      <span aria-hidden="true">·</span>
-      <span>{formatWorkType(work.type)}</span>
-      <span className="ml-auto text-right">
-        {formatWorkStatus(work.status)}
-      </span>
-    </div>
-  );
-}
-
-function RhythmCover({ work }: { work: Work }) {
-  if (!work.coverExists) {
-    return <WorkCover work={work} />;
-  }
-
-  return (
-    // eslint-disable-next-line @next/next/no-img-element -- Static export uses native images for optional work covers.
-    <img
-      src={work.cover}
-      alt=""
-      loading="lazy"
-      className="block w-full object-cover"
-      style={{ aspectRatio: "16 / 10" }}
-    />
-  );
-}
-
 export default function WorkEntry({
   work,
   index,
@@ -43,65 +13,41 @@ export default function WorkEntry({
   work: Work;
   index: number;
 }) {
-  const rhythm = index % 3;
-  const href = `/works/${work.slug}/`;
-
-  if (rhythm === 0) {
-    return (
-      <Link
-        href={href}
-        className="group block border-t border-rule pt-8 focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent focus-visible:outline-offset-4 md:pt-10"
-      >
-        <WorkMeta work={work} />
-        <h2 className="max-w-4xl font-display text-3xl font-bold leading-tight text-ink transition-colors group-hover:text-accent md:text-4xl">
-          {work.title}
-        </h2>
-        <p className="mt-3 max-w-2xl font-cjk text-base leading-[1.85] text-muted md:text-lg">
-          {work.description}
-        </p>
-      </Link>
-    );
-  }
-
-  if (rhythm === 1) {
-    return (
-      <Link
-        href={href}
-        className="group block border-t border-rule pt-8 focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent focus-visible:outline-offset-4 md:pt-10"
-      >
-        <div className="md:grid md:grid-cols-3 md:gap-10">
-          <div className="md:col-span-2">
-            <WorkMeta work={work} />
-            <h2 className="font-display text-3xl font-bold leading-tight text-ink transition-colors group-hover:text-accent">
-              {work.title}
-            </h2>
-            <p className="mt-3 font-cjk text-base leading-[1.85] text-muted">
-              {work.description}
-            </p>
-          </div>
-          <div className="mt-5 md:mt-0">
-            <RhythmCover work={work} />
-          </div>
-        </div>
-      </Link>
-    );
-  }
-
   return (
     <Link
-      href={href}
-      className="group block border-t border-rule pt-8 focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent focus-visible:outline-offset-4 md:pt-10"
+      href={`/works/${work.slug}/`}
+      className="work-index-entry group"
+      data-index={String(index + 1).padStart(2, "0")}
     >
-      <div className="mb-5">
-        <RhythmCover work={work} />
+      <WorkCover work={work} />
+
+      <div className="work-index-entry__copy">
+        <div className="micro-meta flex items-center justify-between gap-4 text-muted">
+          <span>{work.period}</span>
+          <span>{formatWorkStatus(work.status)}</span>
+        </div>
+
+        <div>
+          <p className="eyebrow eyebrow-accent">
+            {formatWorkType(work.type)}
+          </p>
+          <h2>{work.title}</h2>
+        </div>
+
+        <p>{work.description}</p>
+
+        <div className="flex flex-wrap gap-2">
+          {work.tags.map((tag) => (
+            <span key={tag} className="tag">
+              {tag}
+            </span>
+          ))}
+        </div>
+
+        <span className="work-index-entry__arrow" aria-hidden="true">
+          ↗
+        </span>
       </div>
-      <WorkMeta work={work} />
-      <h2 className="font-display text-3xl font-bold leading-tight text-ink transition-colors group-hover:text-accent">
-        {work.title}
-      </h2>
-      <p className="mt-3 max-w-2xl font-cjk text-base leading-[1.85] text-muted">
-        {work.description}
-      </p>
     </Link>
   );
 }

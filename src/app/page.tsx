@@ -11,8 +11,8 @@ import SiteFooter from "@/components/site-footer";
 import SiteNav from "@/components/site-nav";
 import {
   coverCopy,
-  personalIndex,
-  toolFootnotes,
+  heroLinks,
+  nowEntries,
   workTraces,
 } from "@/lib/homepage-content";
 import { getAllNotes } from "@/lib/notes";
@@ -26,9 +26,17 @@ export const metadata: Metadata = {
     locale: "zh_CN",
     url: "https://yushizehuohuo-gif.github.io/huohuoweb/",
     siteName: "HuoHuoOvO",
-    title: "YUSHIZE / HuoHuoOvO",
+    title: "俞世泽 / YUSHIZE / HuoHuoOvO",
     description:
-      "YUSHIZE（火火）的个人网站：记录游戏社区与内容工作、玩家反馈、AI 工作流、视觉实验与个人写作。",
+      "俞世泽（火火）的个人网站：游戏社区与内容工作、视觉实践、AI 工作流与个人写作。",
+    images: [
+      {
+        url: "https://yushizehuohuo-gif.github.io/huohuoweb/og.png",
+        width: 1730,
+        height: 909,
+        alt: "俞世泽 / YUSHIZE / HuoHuoOvO",
+      },
+    ],
   },
 };
 
@@ -45,8 +53,8 @@ export default async function Home() {
         tabIndex={-1}
         className="relative z-10 overflow-x-clip bg-paper"
       >
-        <CoverHero copy={coverCopy} index={personalIndex} />
-        <PersonalIndex entries={personalIndex} tools={toolFootnotes} />
+        <CoverHero copy={coverCopy} links={heroLinks} />
+        <PersonalIndex entries={nowEntries} />
         <WorkTrace items={workTraces} />
         <VisualField />
         <NotesFragments notes={notes} />

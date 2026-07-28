@@ -5,11 +5,7 @@ import { notFound } from "next/navigation";
 import GrainOverlay from "@/components/grain-overlay";
 import SiteFooter from "@/components/site-footer";
 import SiteNav from "@/components/site-nav";
-import {
-  getAllNotes,
-  getNoteBySlug,
-  getNoteSlugs,
-} from "@/lib/notes";
+import { getAllNotes, getNoteBySlug, getNoteSlugs } from "@/lib/notes";
 import AfterSinglesDay from "../../../../content/notes/after-singles-day.mdx";
 import ConsciousnessDiffusion from "../../../../content/notes/consciousness-diffusion.mdx";
 import DisgustAndBurning from "../../../../content/notes/disgust-and-burning.mdx";
@@ -57,10 +53,11 @@ export async function generateMetadata({
     description: note.description,
     alternates: { canonical: url },
     openGraph: {
-      title: `${note.title} | HuoHuoOvO`,
+      title: `${note.title} | 俞世泽`,
       description: note.description,
       type: "article",
       url,
+      images: ["https://yushizehuohuo-gif.github.io/huohuoweb/og.png"],
     },
   };
 }
@@ -73,7 +70,8 @@ export default async function NotePage({ params }: NotePageProps) {
   const notes = await getAllNotes();
   const currentIndex = notes.findIndex((item) => item.slug === slug);
   const previousNote = currentIndex > 0 ? notes[currentIndex - 1] : null;
-  const nextNote = currentIndex < notes.length - 1 ? notes[currentIndex + 1] : null;
+  const nextNote =
+    currentIndex < notes.length - 1 ? notes[currentIndex + 1] : null;
   const MdxContent = noteModules[slug];
 
   if (!MdxContent) {
@@ -87,70 +85,45 @@ export default async function NotePage({ params }: NotePageProps) {
       <main
         id="main-content"
         tabIndex={-1}
-        className="relative z-10 overflow-x-clip px-5 pb-20 pt-28 sm:px-8 md:px-10 md:pt-32 lg:px-16"
+        className="page-shell note-page relative z-10 overflow-x-clip"
       >
         <article className="mx-auto max-w-[1240px]">
-          <header className="grid gap-10 border-t border-rule pt-6 md:grid-cols-[0.32fr_0.68fr] md:gap-14">
+          <header className="note-header">
             <div>
-              <Link
-                href="/notes/"
-                className="font-display text-sm text-muted transition-colors hover:text-ink focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent focus-visible:outline-offset-4"
-              >
-                ← Notes
+              <Link href="/notes/" className="back-link">
+                ← 留下来的灰烬
               </Link>
-              <p className="micro-meta mt-8 uppercase text-muted">
-                {note.era} · by YUSHIZE
+              <p className="micro-meta mt-8 text-muted">
+                {note.era} / 俞世泽
               </p>
             </div>
             <div>
-              <p className="eyebrow eyebrow-accent">Field note</p>
-              <h1 className="mt-5 font-cjk text-4xl font-medium leading-tight text-ink md:text-6xl">
-                {note.title}
-              </h1>
-              <p className="mt-6 max-w-2xl font-cjk text-base leading-[1.9] text-muted md:text-lg">
-                {note.description}
-              </p>
+              <p className="eyebrow eyebrow-accent">Personal note</p>
+              <h1>{note.title}</h1>
+              <p>{note.description}</p>
             </div>
           </header>
 
-          <div className="note-body mx-auto mt-16 max-w-[720px] border-t border-rule pt-10 md:mt-24 md:pt-14">
+          <div className="note-body">
             <MdxContent />
           </div>
 
-          <div className="mx-auto mt-16 max-w-[720px] border-t border-rule pt-8">
-            <Link
-              href="/notes/"
-              className="font-display text-sm text-muted transition-colors hover:text-ink focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent focus-visible:outline-offset-4"
-            >
-              ← Back to Notes
-            </Link>
-          </div>
-
-          <nav
-            aria-label="Adjacent notes"
-            className="mx-auto mt-16 grid max-w-[960px] gap-px border border-rule bg-rule sm:grid-cols-2"
-          >
+          <nav aria-label="相邻文章" className="content-pagination">
             {previousNote ? (
-              <Link
-                href={`/notes/${previousNote.slug}/`}
-                className="work-pagination-link bg-paper"
-              >
-                <span className="eyebrow eyebrow-muted">Previous note</span>
-                <span>{previousNote.title}</span>
+              <Link href={`/notes/${previousNote.slug}/`}>
+                <span>上一篇</span>
+                <strong>{previousNote.title}</strong>
               </Link>
             ) : (
-              <span className="hidden bg-paper sm:block" aria-hidden="true" />
+              <span aria-hidden="true" />
             )}
             {nextNote ? (
-              <Link
-                href={`/notes/${nextNote.slug}/`}
-                className="work-pagination-link bg-paper sm:text-right"
-              >
-                <span className="eyebrow eyebrow-muted">Next note</span>
-                <span>{nextNote.title}</span>
+              <Link href={`/notes/${nextNote.slug}/`}>
+                <span>下一篇</span>
+                <strong>{nextNote.title}</strong>
               </Link>
             ) : (
-              <span className="hidden bg-paper sm:block" aria-hidden="true" />
+              <span aria-hidden="true" />
             )}
           </nav>
         </article>
