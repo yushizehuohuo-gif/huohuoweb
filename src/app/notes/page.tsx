@@ -4,19 +4,20 @@ import GrainOverlay from "@/components/grain-overlay";
 import SiteFooter from "@/components/site-footer";
 import SiteNav from "@/components/site-nav";
 import { getAllNotes } from "@/lib/notes";
+import { SITE_URL, SOCIAL_IMAGE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "留下来的灰烬",
   description: "俞世泽从大学时期到现在留下的九篇文章。",
   alternates: {
-    canonical: "https://yushizehuohuo-gif.github.io/huohuoweb/notes/",
+    canonical: `${SITE_URL}/notes/`,
   },
   openGraph: {
     title: "留下来的灰烬 | 俞世泽",
     description: "关于相聚、晚安、友谊、爱情、意识与燃烧。",
     type: "website",
-    url: "https://yushizehuohuo-gif.github.io/huohuoweb/notes/",
-    images: ["https://yushizehuohuo-gif.github.io/huohuoweb/og.png"],
+    url: `${SITE_URL}/notes/`,
+    images: [SOCIAL_IMAGE],
   },
 };
 

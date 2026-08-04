@@ -6,6 +6,14 @@ import GrainOverlay from "@/components/grain-overlay";
 import SiteFooter from "@/components/site-footer";
 import SiteNav from "@/components/site-nav";
 import WorkCover from "@/components/work-cover";
+import StructuredData from "@/components/structured-data";
+import {
+  siteUrl,
+  SITE_AUTHOR,
+  SITE_NAME,
+  SITE_URL,
+  SOCIAL_IMAGE,
+} from "@/lib/site";
 import {
   formatWorkStatus,
   formatWorkType,
@@ -41,7 +49,7 @@ export async function generateMetadata({
   const work = await getWorkBySlug(slug);
   if (!work) return { title: "Not Found" };
 
-  const url = `https://yushizehuohuo-gif.github.io/huohuoweb/works/${work.slug}/`;
+  const url = `${SITE_URL}/works/${work.slug}/`;
 
   return {
     title: work.title,
@@ -54,12 +62,10 @@ export async function generateMetadata({
       url,
       ...(work.coverExists &&
         work.cover && {
-          images: [{ url: work.cover, alt: work.title }],
+          images: [{ url: siteUrl(work.cover), alt: work.title }],
         }),
       ...(!work.coverExists && {
-        images: [
-          "https://yushizehuohuo-gif.github.io/huohuoweb/og.png",
-        ],
+        images: [SOCIAL_IMAGE],
       }),
     },
   };
@@ -91,6 +97,28 @@ export default async function WorkPage({ params }: WorkPageProps) {
         className="page-shell relative z-10 overflow-x-clip"
       >
         <article className="mx-auto max-w-[1240px]">
+          <StructuredData
+            data={{
+              "@context": "https://schema.org",
+              "@type": "CreativeWork",
+              name: work.title,
+              description: work.description,
+              url: `${SITE_URL}/works/${work.slug}/`,
+              temporalCoverage: work.period,
+              genre: formatWorkType(work.type),
+              keywords: work.tags,
+              creator: {
+                "@type": "Person",
+                name: SITE_AUTHOR,
+                url: `${SITE_URL}/`,
+              },
+              isPartOf: {
+                "@type": "CollectionPage",
+                name: `${SITE_NAME} Works`,
+                url: `${SITE_URL}/works/`,
+              },
+            }}
+          />
           <header className="case-header">
             <div>
               <Link href="/works/" className="back-link">

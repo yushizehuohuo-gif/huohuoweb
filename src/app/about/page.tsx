@@ -4,19 +4,20 @@ import GrainOverlay from "@/components/grain-overlay";
 import SiteFooter from "@/components/site-footer";
 import SiteNav from "@/components/site-nav";
 import { nowEntries, toolFootnotes } from "@/lib/homepage-content";
+import { SITE_URL, SOCIAL_IMAGE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "关于俞世泽",
   description: "俞世泽 / YUSHIZE / HuoHuoOvO / 火火。",
   alternates: {
-    canonical: "https://yushizehuohuo-gif.github.io/huohuoweb/about/",
+    canonical: `${SITE_URL}/about/`,
   },
   openGraph: {
     title: "关于俞世泽 | HuoHuoOvO",
     description: "游戏社区与内容运营、视觉实践、AI 工作流与个人项目。",
     type: "profile",
-    url: "https://yushizehuohuo-gif.github.io/huohuoweb/about/",
-    images: ["https://yushizehuohuo-gif.github.io/huohuoweb/og.png"],
+    url: `${SITE_URL}/about/`,
+    images: [SOCIAL_IMAGE],
   },
 };
 

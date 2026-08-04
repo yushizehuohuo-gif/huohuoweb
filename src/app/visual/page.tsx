@@ -3,19 +3,20 @@ import Link from "next/link";
 import GrainOverlay from "@/components/grain-overlay";
 import SiteFooter from "@/components/site-footer";
 import SiteNav from "@/components/site-nav";
+import { SITE_URL, SOCIAL_IMAGE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "视觉档案",
   description: "俞世泽的角色、活动视觉、编辑排版与视觉系统练习。",
   alternates: {
-    canonical: "https://yushizehuohuo-gif.github.io/huohuoweb/visual/",
+    canonical: `${SITE_URL}/visual/`,
   },
   openGraph: {
     title: "视觉档案 | 俞世泽",
     description: "角色、活动视觉、编辑排版与视觉系统。",
     type: "website",
-    url: "https://yushizehuohuo-gif.github.io/huohuoweb/visual/",
-    images: ["https://yushizehuohuo-gif.github.io/huohuoweb/og.png"],
+    url: `${SITE_URL}/visual/`,
+    images: [SOCIAL_IMAGE],
   },
 };
 

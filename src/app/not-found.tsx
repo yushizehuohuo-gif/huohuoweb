@@ -1,7 +1,16 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import GrainOverlay from "@/components/grain-overlay";
 import SiteFooter from "@/components/site-footer";
 import SiteNav from "@/components/site-nav";
+
+export const metadata: Metadata = {
+  title: "页面未找到",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 export default function NotFound() {
   return (

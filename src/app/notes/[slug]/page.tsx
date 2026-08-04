@@ -5,7 +5,14 @@ import { notFound } from "next/navigation";
 import GrainOverlay from "@/components/grain-overlay";
 import SiteFooter from "@/components/site-footer";
 import SiteNav from "@/components/site-nav";
+import StructuredData from "@/components/structured-data";
 import { getAllNotes, getNoteBySlug, getNoteSlugs } from "@/lib/notes";
+import {
+  SITE_AUTHOR,
+  SITE_NAME,
+  SITE_URL,
+  SOCIAL_IMAGE,
+} from "@/lib/site";
 import AfterSinglesDay from "../../../../content/notes/after-singles-day.mdx";
 import ConsciousnessDiffusion from "../../../../content/notes/consciousness-diffusion.mdx";
 import DisgustAndBurning from "../../../../content/notes/disgust-and-burning.mdx";
@@ -46,7 +53,7 @@ export async function generateMetadata({
   const note = await getNoteBySlug(slug);
   if (!note) return { title: "Not Found" };
 
-  const url = `https://yushizehuohuo-gif.github.io/huohuoweb/notes/${note.slug}/`;
+  const url = `${SITE_URL}/notes/${note.slug}/`;
 
   return {
     title: note.title,
@@ -57,7 +64,7 @@ export async function generateMetadata({
       description: note.description,
       type: "article",
       url,
-      images: ["https://yushizehuohuo-gif.github.io/huohuoweb/og.png"],
+      images: [SOCIAL_IMAGE],
     },
   };
 }
@@ -88,6 +95,26 @@ export default async function NotePage({ params }: NotePageProps) {
         className="page-shell note-page relative z-10 overflow-x-clip"
       >
         <article className="mx-auto max-w-[1240px]">
+          <StructuredData
+            data={{
+              "@context": "https://schema.org",
+              "@type": "Article",
+              headline: note.title,
+              description: note.description,
+              url: `${SITE_URL}/notes/${note.slug}/`,
+              inLanguage: "zh-CN",
+              author: {
+                "@type": "Person",
+                name: SITE_AUTHOR,
+                url: `${SITE_URL}/`,
+              },
+              isPartOf: {
+                "@type": "CollectionPage",
+                name: `${SITE_NAME} Notes`,
+                url: `${SITE_URL}/notes/`,
+              },
+            }}
+          />
           <header className="note-header">
             <div>
               <Link href="/notes/" className="back-link">

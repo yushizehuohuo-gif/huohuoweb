@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Note } from "@/lib/notes";
 
 export default function NotesFragments({ notes }: { notes: Note[] }) {
-  const recentNotes = notes.slice(0, 5);
+  const recentNotes = notes.slice(0, 4);
 
   return (
     <section

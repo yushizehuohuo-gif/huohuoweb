@@ -1,5 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Noto_Sans_SC, Space_Grotesk } from "next/font/google";
+import StructuredData from "@/components/structured-data";
+import {
+  SITE_AUTHOR,
+  SITE_AUTHOR_EN,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+  SOCIAL_IMAGE,
+} from "@/lib/site";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -24,13 +34,19 @@ const notoSansSc = Noto_Sans_SC({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://yushizehuohuo-gif.github.io/huohuoweb/"),
+  metadataBase: new URL(`${SITE_URL}/`),
   title: {
-    default: "HuoHuoOvO",
-    template: "%s | HuoHuoOvO",
+    default: SITE_TITLE,
+    template: `%s | ${SITE_NAME}`,
   },
-  applicationName: "HuoHuoOvO",
-  creator: "俞世泽 / YUSHIZE",
+  applicationName: SITE_NAME,
+  creator: `${SITE_AUTHOR} / ${SITE_AUTHOR_EN}`,
+  authors: [
+    {
+      name: `${SITE_AUTHOR} / ${SITE_AUTHOR_EN}`,
+      url: `${SITE_URL}/`,
+    },
+  ],
   category: "portfolio",
   keywords: [
     "HuoHuoOvO",
@@ -44,30 +60,21 @@ export const metadata: Metadata = {
     "visual system",
     "field notes",
   ],
-  description:
-    "俞世泽（火火）的个人网站：游戏社区与内容工作、视觉实践、AI 工作流与个人写作。",
+  description: SITE_DESCRIPTION,
   openGraph: {
     type: "website",
     locale: "zh_CN",
-    siteName: "HuoHuoOvO",
-    title: "俞世泽 / YUSHIZE / HuoHuoOvO",
-    description:
-      "游戏社区与内容工作、视觉实践、AI 工作流与个人写作。",
-    images: [
-      {
-        url: "https://yushizehuohuo-gif.github.io/huohuoweb/og.png",
-        width: 1730,
-        height: 909,
-        alt: "俞世泽 / YUSHIZE / HuoHuoOvO",
-      },
-    ],
+    url: `${SITE_URL}/`,
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [SOCIAL_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "俞世泽 / YUSHIZE / HuoHuoOvO",
-    description:
-      "游戏社区与内容工作、视觉实践、AI 工作流与个人写作。",
-    images: ["https://yushizehuohuo-gif.github.io/huohuoweb/og.png"],
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [{ url: SOCIAL_IMAGE.url, alt: SOCIAL_IMAGE.alt }],
   },
 };
 
@@ -88,6 +95,36 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <StructuredData
+          data={[
+            {
+              "@context": "https://schema.org",
+              "@type": "Person",
+              "@id": `${SITE_URL}/#person`,
+              name: SITE_AUTHOR,
+              alternateName: [SITE_AUTHOR_EN, "火火", SITE_NAME],
+              url: `${SITE_URL}/`,
+              knowsAbout: [
+                "游戏社区",
+                "内容运营",
+                "玩家反馈",
+                "视觉实践",
+                "AI 工作流",
+              ],
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              "@id": `${SITE_URL}/#website`,
+              url: `${SITE_URL}/`,
+              name: SITE_NAME,
+              alternateName: SITE_TITLE,
+              description: SITE_DESCRIPTION,
+              inLanguage: ["zh-CN", "en"],
+              author: { "@id": `${SITE_URL}/#person` },
+            },
+          ]}
+        />
         <script
           id="html-js-class"
           dangerouslySetInnerHTML={{

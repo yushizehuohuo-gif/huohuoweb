@@ -16,27 +16,26 @@ import {
   workTraces,
 } from "@/lib/homepage-content";
 import { getAllNotes } from "@/lib/notes";
+import {
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+  SOCIAL_IMAGE,
+} from "@/lib/site";
 
 export const metadata: Metadata = {
   alternates: {
-    canonical: "https://yushizehuohuo-gif.github.io/huohuoweb/",
+    canonical: `${SITE_URL}/`,
   },
   openGraph: {
     type: "website",
     locale: "zh_CN",
-    url: "https://yushizehuohuo-gif.github.io/huohuoweb/",
-    siteName: "HuoHuoOvO",
-    title: "俞世泽 / YUSHIZE / HuoHuoOvO",
-    description:
-      "俞世泽（火火）的个人网站：游戏社区与内容工作、视觉实践、AI 工作流与个人写作。",
-    images: [
-      {
-        url: "https://yushizehuohuo-gif.github.io/huohuoweb/og.png",
-        width: 1730,
-        height: 909,
-        alt: "俞世泽 / YUSHIZE / HuoHuoOvO",
-      },
-    ],
+    url: `${SITE_URL}/`,
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [SOCIAL_IMAGE],
   },
 };
 
