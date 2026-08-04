@@ -23,5 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${SITE_URL}/notes/${slug}/`,
       priority: 0.6,
     })),
+    { url: `${SITE_URL}/visual/`, priority: 0.7 },
+    { url: `${SITE_URL}/about/`, priority: 0.7 },
   ];
 }

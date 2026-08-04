@@ -1,59 +1,52 @@
 import Link from "next/link";
 
+const facts = [
+  "游戏社区与内容运营",
+  "视觉、AI 工具与个人项目",
+  "九篇从大学留到现在的旧文",
+];
+
 export default function ArchiveFooter() {
   return (
     <section
-      id="archive"
-      aria-labelledby="archive-title"
-      className="section-editorial bg-paper px-5 py-18 text-ink sm:px-8 md:px-10 lg:px-16"
+      id="about"
+      aria-labelledby="about-title"
+      className="section-editorial about-home bg-paper px-5 py-20 text-ink sm:px-8 md:px-10 md:py-28 lg:px-16"
     >
       <div className="mx-auto max-w-[1240px] border-t border-rule pt-8">
-        <div className="grid gap-10 md:grid-cols-[0.24fr_0.4fr_0.36fr]">
+        <div className="grid gap-14 md:grid-cols-[0.36fr_0.64fr]">
           <div data-reveal>
-            <p className="eyebrow eyebrow-accent">Archive</p>
-            <h2
-              id="archive-title"
-              className="mt-12 font-cjk text-2xl font-medium leading-snug"
-            >
-              继续看作品与文章。
-            </h2>
+            <p className="eyebrow eyebrow-accent">About</p>
+            <h2 id="about-title">俞世泽</h2>
+            <p className="mt-3 font-display text-sm text-muted">
+              YUSHIZE / HuoHuoOvO / 火火
+            </p>
           </div>
 
           <div data-reveal>
-            <p className="eyebrow eyebrow-muted">
-              Archive / links
-            </p>
-            <div className="mt-12 grid gap-4 font-display text-[clamp(1.6rem,3vw,3.4rem)] leading-none">
-              <Link href="/works/" className="footer-large-link">
-                ↘ Works
+            <ul className="about-fact-list">
+              {facts.map((fact, index) => (
+                <li key={fact}>
+                  <span className="micro-meta text-muted">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span>{fact}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-10 flex flex-wrap gap-x-8 gap-y-4">
+              <Link href="/about/" className="section-link">
+                关于我 <span aria-hidden="true">↗</span>
               </Link>
-              <Link href="/notes/" className="footer-large-link">
-                ↘ Notes
-              </Link>
-              <a href="#visual" className="footer-large-link">
-                ↘ Visual
+              <a
+                href="https://github.com/yushizehuohuo-gif"
+                className="section-link"
+              >
+                GitHub <span aria-hidden="true">↗</span>
               </a>
             </div>
           </div>
-
-          <div data-reveal>
-            <p className="eyebrow eyebrow-muted">
-              Open topics / 可以聊什么
-            </p>
-            <p className="mt-12 max-w-[30rem] font-cjk text-sm leading-7 text-deep">
-              欢迎聊游戏社区、玩家反馈、AI 工作流、视觉系统，以及工具无法替人做出的判断。
-            </p>
-          </div>
-        </div>
-
-        <div className="micro-meta mt-18 grid gap-6 border-t border-rule pt-6 text-muted md:grid-cols-[0.24fr_1fr_auto]">
-          <p className="eyebrow eyebrow-accent">
-            HuoHuoOvO
-          </p>
-          <p>
-            Community work, AI workflows, visual practice, and personal writing.
-          </p>
-          <p>© 2026</p>
         </div>
       </div>
     </section>

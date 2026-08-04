@@ -1,0 +1,6 @@
+# Source material stays local until it has been reviewed and prepared for the site.
+*
+!**/
+!.gitignore
+!**/*.md
+!**/.gitkeep

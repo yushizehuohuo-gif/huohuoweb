@@ -11,8 +11,8 @@ import SiteFooter from "@/components/site-footer";
 import SiteNav from "@/components/site-nav";
 import {
   coverCopy,
-  personalIndex,
-  toolFootnotes,
+  heroLinks,
+  nowEntries,
   workTraces,
 } from "@/lib/homepage-content";
 import { getAllNotes } from "@/lib/notes";
@@ -52,8 +52,8 @@ export default async function Home() {
         tabIndex={-1}
         className="relative z-10 overflow-x-clip bg-paper"
       >
-        <CoverHero copy={coverCopy} index={personalIndex} />
-        <PersonalIndex entries={personalIndex} tools={toolFootnotes} />
+        <CoverHero copy={coverCopy} links={heroLinks} />
+        <PersonalIndex entries={nowEntries} />
         <WorkTrace items={workTraces} />
         <VisualField />
         <NotesFragments notes={notes} />

@@ -3,6 +3,7 @@ import { IBM_Plex_Mono, Noto_Sans_SC, Space_Grotesk } from "next/font/google";
 import StructuredData from "@/components/structured-data";
 import {
   SITE_AUTHOR,
+  SITE_AUTHOR_EN,
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_TITLE,
@@ -39,12 +40,18 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   applicationName: SITE_NAME,
-  creator: SITE_AUTHOR,
-  authors: [{ name: SITE_AUTHOR, url: SITE_URL }],
+  creator: `${SITE_AUTHOR} / ${SITE_AUTHOR_EN}`,
+  authors: [
+    {
+      name: `${SITE_AUTHOR} / ${SITE_AUTHOR_EN}`,
+      url: `${SITE_URL}/`,
+    },
+  ],
   category: "portfolio",
   keywords: [
     "HuoHuoOvO",
     "YUSHIZE",
+    "俞世泽",
     "游戏社区",
     "内容运营",
     "玩家反馈",
@@ -73,7 +80,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: "light",
-  themeColor: "#f3f3ef",
+  themeColor: "#f1f0eb",
 };
 
 export default function RootLayout({
@@ -95,14 +102,14 @@ export default function RootLayout({
               "@type": "Person",
               "@id": `${SITE_URL}/#person`,
               name: SITE_AUTHOR,
-              alternateName: ["火火", SITE_NAME],
+              alternateName: [SITE_AUTHOR_EN, "火火", SITE_NAME],
               url: `${SITE_URL}/`,
               knowsAbout: [
                 "游戏社区",
                 "内容运营",
                 "玩家反馈",
+                "视觉实践",
                 "AI 工作流",
-                "视觉系统",
               ],
             },
             {
