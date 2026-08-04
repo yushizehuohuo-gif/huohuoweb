@@ -1531,6 +1531,66 @@ html.js [data-reveal].is-visible {
   line-height: 1.8;
 }
 
+.about-evidence-grid {
+  display: grid;
+  gap: 2.5rem 1rem;
+}
+
+.about-evidence-grid figure {
+  min-width: 0;
+}
+
+.about-evidence__image {
+  position: relative;
+  min-height: 20rem;
+  overflow: hidden;
+  border: 1px solid var(--neutral-rule);
+  background: #e7e4da;
+}
+
+.about-evidence__image img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.about-evidence-grid figure[data-fit="contain"] img {
+  padding: 1.5rem;
+  object-fit: contain;
+}
+
+.about-evidence-grid figure:hover img {
+  transform: scale(1.015);
+}
+
+.about-evidence-grid figcaption {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 1rem;
+  border-top: 1px solid var(--neutral-rule);
+  padding-top: 1rem;
+  margin-top: 1rem;
+}
+
+.about-evidence-grid figcaption p {
+  color: var(--neutral-muted);
+  font-family: var(--font-space-grotesk);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+
+.about-evidence-grid figcaption strong {
+  display: block;
+  margin-top: 0.35rem;
+  font-family: var(--font-noto-sans-sc);
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
 .about-now-list {
   border-block: 1px solid var(--neutral-rule);
 }
@@ -1655,6 +1715,35 @@ html.js [data-reveal].is-visible {
   letter-spacing: -0.08em;
   line-height: 0.8;
   text-transform: uppercase;
+}
+
+.visual-archive-card__field > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.visual-archive-card[data-fit="contain"] .visual-archive-card__field {
+  background: #e7e4da;
+}
+
+.visual-archive-card[data-fit="contain"] .visual-archive-card__field > img {
+  padding: 2rem;
+  object-fit: contain;
+}
+
+.visual-archive-card:hover .visual-archive-card__field > img {
+  transform: scale(1.015);
+}
+
+.visual-archive-card .visual-archive-card__field > i {
+  z-index: 1;
+  color: rgba(255, 255, 255, 0.78);
+  mix-blend-mode: difference;
 }
 
 .visual-archive-card__caption {
@@ -1990,7 +2079,8 @@ html.js [data-reveal].is-visible {
   }
 
   .practice-grid,
-  .tool-grid {
+  .tool-grid,
+  .about-evidence-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -2077,6 +2167,18 @@ html.js [data-reveal].is-visible {
 
   .practice-grid {
     grid-template-columns: repeat(4, 1fr);
+  }
+
+  .about-evidence-grid {
+    grid-template-columns: 1.25fr 0.75fr;
+  }
+
+  .about-evidence-grid figure:first-child {
+    grid-row: span 2;
+  }
+
+  .about-evidence-grid figure:first-child .about-evidence__image {
+    min-height: calc(40rem + 6.5rem);
   }
 
   .tool-grid {

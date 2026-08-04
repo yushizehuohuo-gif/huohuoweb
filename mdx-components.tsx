@@ -1,5 +1,6 @@
 import type { MDXComponents } from "mdx/types";
 import type { ComponentPropsWithoutRef } from "react";
+import { assetPath } from "@/lib/site";
 
 const components = {
   h1: ({ children }: ComponentPropsWithoutRef<"h1">) => (
@@ -19,12 +20,22 @@ const components = {
       {children}
     </a>
   ),
-  img: ({ src, alt }: ComponentPropsWithoutRef<"img">) => (
-    // MDX images may not have dimensions, so native lazy loading is the safe
-    // option for this static-exported archive.
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={src} alt={alt || ""} loading="lazy" className="mdx-image" />
-  ),
+  img: ({ src, alt }: ComponentPropsWithoutRef<"img">) => {
+    const resolvedSrc =
+      typeof src === "string" && src.startsWith("/") ? assetPath(src) : src;
+
+    return (
+      // MDX images may not have dimensions, so native lazy loading is the safe
+      // option for this static-exported archive.
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={resolvedSrc}
+        alt={alt || ""}
+        loading="lazy"
+        className="mdx-image"
+      />
+    );
+  },
   pre: ({ children }: ComponentPropsWithoutRef<"pre">) => (
     <pre className="mdx-pre">{children}</pre>
   ),

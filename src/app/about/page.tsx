@@ -4,11 +4,12 @@ import GrainOverlay from "@/components/grain-overlay";
 import SiteFooter from "@/components/site-footer";
 import SiteNav from "@/components/site-nav";
 import { nowEntries, toolFootnotes } from "@/lib/homepage-content";
-import { SITE_URL, SOCIAL_IMAGE } from "@/lib/site";
+import { assetPath, SITE_URL, SOCIAL_IMAGE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "关于俞世泽",
-  description: "俞世泽 / YUSHIZE / HuoHuoOvO / 火火。",
+  description:
+    "俞世泽 / YUSHIZE / HuoHuoOvO / 火火：游戏社区、内容运营、视觉实践与公开项目切片。",
   alternates: {
     canonical: `${SITE_URL}/about/`,
   },
@@ -44,6 +45,33 @@ const practices = [
   },
 ] as const;
 
+const workSnapshots = [
+  {
+    number: "01",
+    label: "Event communication",
+    title: "BW 2026 参展传播",
+    image: "/media/work/dota2-community/bw2026-exhibition.webp",
+    alt: "DOTA2 参加 BilibiliWorld 2026 的公开传播画面",
+    fit: "cover",
+  },
+  {
+    number: "02",
+    label: "Visual scene",
+    title: "信使小镇",
+    image: "/media/visual/courier-town.webp",
+    alt: "信使小镇主题长幅场景",
+    fit: "contain",
+  },
+  {
+    number: "03",
+    label: "Brand collaboration",
+    title: "城市交通卡",
+    image: "/media/work/dota2-visual/transit-card.webp",
+    alt: "DOTA2 城市交通卡合作项目公开画面",
+    fit: "cover",
+  },
+] as const;
+
 export default function AboutPage() {
   return (
     <>
@@ -67,6 +95,37 @@ export default function AboutPage() {
               </p>
             </div>
           </header>
+
+          <section
+            aria-labelledby="evidence-title"
+            className="about-block about-evidence"
+          >
+            <header>
+              <p className="eyebrow eyebrow-accent">Selected evidence</p>
+              <h2 id="evidence-title">工作切片</h2>
+            </header>
+            <div className="about-evidence-grid">
+              {workSnapshots.map((item) => (
+                <figure key={item.number} data-fit={item.fit}>
+                  <div className="about-evidence__image">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- Static portfolio media is pre-compressed and exported without an image server. */}
+                    <img
+                      src={assetPath(item.image)}
+                      alt={item.alt}
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption>
+                    <span className="micro-meta text-muted">{item.number}</span>
+                    <div>
+                      <p>{item.label}</p>
+                      <strong>{item.title}</strong>
+                    </div>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
 
           <section aria-labelledby="practice-title" className="about-block">
             <header>

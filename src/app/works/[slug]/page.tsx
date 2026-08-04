@@ -8,6 +8,7 @@ import SiteNav from "@/components/site-nav";
 import WorkCover from "@/components/work-cover";
 import StructuredData from "@/components/structured-data";
 import {
+  assetPath,
   siteUrl,
   SITE_AUTHOR,
   SITE_NAME,
@@ -141,7 +142,7 @@ export default async function WorkPage({ params }: WorkPageProps) {
           {work.coverExists && work.cover ? (
             <div className="case-cover">
               {/* eslint-disable-next-line @next/next/no-img-element -- Static export uses native images for optional project assets. */}
-              <img src={work.cover} alt="" />
+              <img src={assetPath(work.cover)} alt="" />
             </div>
           ) : (
             <div className="case-cover">
