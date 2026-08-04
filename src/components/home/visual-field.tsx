@@ -55,7 +55,7 @@ export default function VisualField() {
                 data-mode={block.mode}
                 data-wide={index === 0 ? "true" : undefined}
               >
-                <div className="visual-type-field" aria-label={block.title}>
+                <div className="visual-type-field" aria-hidden="true">
                   {Array.from({ length: index === 0 ? 9 : 7 }).map((_, row) => (
                     <p key={row}>
                       {block.words.map((word, wordIndex) => (

@@ -5,7 +5,7 @@ export default function SiteFooter() {
     <footer className="micro-meta relative z-10 border-t border-rule bg-paper px-5 py-6 text-muted sm:px-8 md:px-10 lg:px-16">
       <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-x-8 gap-y-4">
         <p>© 2026 HuoHuoOvO</p>
-        <nav aria-label="Footer navigation" className="flex gap-6">
+        <nav aria-label="页脚导航" className="flex gap-6">
           <Link href="/" className="footer-small-link">
             Home
           </Link>

@@ -4,18 +4,20 @@ import GrainOverlay from "@/components/grain-overlay";
 import SiteFooter from "@/components/site-footer";
 import SiteNav from "@/components/site-nav";
 import WorkEntry from "@/components/work-entry";
+import { SITE_URL, SOCIAL_IMAGE } from "@/lib/site";
 import { getAllWorks } from "@/lib/works";
 
 export const metadata: Metadata = {
   title: "Works",
   alternates: {
-    canonical: "https://yushizehuohuo-gif.github.io/huohuoweb/works/",
+    canonical: `${SITE_URL}/works/`,
   },
   openGraph: {
     title: "Works | HuoHuoOvO",
     description: "游戏社区、视觉实验与个人项目的公开档案。",
-    url: "https://yushizehuohuo-gif.github.io/huohuoweb/works/",
+    url: `${SITE_URL}/works/`,
     type: "website",
+    images: [SOCIAL_IMAGE],
   },
   description: "游戏社区、视觉实验与个人项目的公开档案。",
 };

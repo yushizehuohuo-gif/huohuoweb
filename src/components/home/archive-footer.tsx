@@ -27,9 +27,9 @@ export default function ArchiveFooter() {
               <Link href="/works/" className="footer-large-link">
                 ↘ Works
               </Link>
-              <a href="#notes" className="footer-large-link">
+              <Link href="/notes/" className="footer-large-link">
                 ↘ Notes
-              </a>
+              </Link>
               <a href="#visual" className="footer-large-link">
                 ↘ Visual
               </a>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { WorkTrace as WorkTraceItem } from "@/lib/homepage-content";
 
 export default function WorkTrace({ items }: { items: WorkTraceItem[] }) {
@@ -44,6 +45,15 @@ export default function WorkTrace({ items }: { items: WorkTraceItem[] }) {
                 </div>
               </article>
             ))}
+          </div>
+
+          <div className="md:col-start-2">
+            <Link
+              href="/works/"
+              className="editorial-link mt-3 inline-flex items-center gap-3 font-display text-sm text-muted transition-colors hover:text-accent focus-visible:text-accent"
+            >
+              查看作品档案 <span aria-hidden="true">↗</span>
+            </Link>
           </div>
         </div>
       </div>

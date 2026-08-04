@@ -2,6 +2,8 @@ import Link from "next/link";
 import type { Note } from "@/lib/notes";
 
 export default function NotesFragments({ notes }: { notes: Note[] }) {
+  const featuredNotes = notes.slice(0, 4);
+
   return (
     <section
       id="notes"
@@ -12,18 +14,18 @@ export default function NotesFragments({ notes }: { notes: Note[] }) {
         <div className="grid gap-8 border-t border-rule pt-8 md:grid-cols-[0.36fr_0.64fr]">
           <div data-reveal>
             <p className="eyebrow eyebrow-muted">
-              Personal writing
+              Selected notes
             </p>
             <h2
               id="notes-title"
               className="mt-4 max-w-[18rem] font-cjk text-2xl font-medium leading-snug md:text-3xl"
             >
-              九篇旧文，写到今天。
+              四篇文字，继续读。
             </h2>
           </div>
 
           <div className="notes-ledger border-y border-rule">
-            {notes.map((note, index) => (
+            {featuredNotes.map((note, index) => (
               <Link
                 key={note.slug}
                 href={`/notes/${note.slug}/`}

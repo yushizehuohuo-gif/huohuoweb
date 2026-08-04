@@ -56,7 +56,7 @@ export default function CoverHero({
         </div>
 
         <nav
-          aria-label="Homepage index"
+          aria-label="首页目录"
           className="hero-reveal hero-reveal--5 cover-index grid border-y border-rule md:grid-cols-5"
         >
           {index.slice(0, 5).map((item) => (

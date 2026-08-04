@@ -6,6 +6,14 @@ import GrainOverlay from "@/components/grain-overlay";
 import SiteFooter from "@/components/site-footer";
 import SiteNav from "@/components/site-nav";
 import WorkCover from "@/components/work-cover";
+import StructuredData from "@/components/structured-data";
+import {
+  siteUrl,
+  SITE_AUTHOR,
+  SITE_NAME,
+  SITE_URL,
+  SOCIAL_IMAGE,
+} from "@/lib/site";
 import {
   formatWorkStatus,
   formatWorkType,
@@ -45,16 +53,16 @@ export async function generateMetadata({
     title: work.title,
     description: work.description,
     alternates: {
-      canonical: `https://yushizehuohuo-gif.github.io/huohuoweb/works/${work.slug}/`,
+      canonical: `${SITE_URL}/works/${work.slug}/`,
     },
     openGraph: {
       title: `${work.title} | HuoHuoOvO`,
       description: work.description,
       type: "article",
-      url: `https://yushizehuohuo-gif.github.io/huohuoweb/works/${work.slug}/`,
-      ...(work.coverExists && {
-        images: [{ url: work.cover, alt: work.title }],
-      }),
+      url: `${SITE_URL}/works/${work.slug}/`,
+      images: work.coverExists
+        ? [{ url: siteUrl(work.cover), alt: work.title }]
+        : [SOCIAL_IMAGE],
     },
   };
 }
@@ -86,6 +94,28 @@ export default async function WorkPage({ params }: WorkPageProps) {
         className="relative z-10 overflow-x-clip px-6 pb-16 pt-28 md:px-10 md:pt-32 lg:px-16"
       >
         <article className="mx-auto max-w-[1240px]">
+          <StructuredData
+            data={{
+              "@context": "https://schema.org",
+              "@type": "CreativeWork",
+              headline: work.title,
+              name: work.title,
+              description: work.description,
+              url: `${SITE_URL}/works/${work.slug}/`,
+              dateCreated: String(work.year),
+              genre: formatWorkType(work.type),
+              creator: {
+                "@type": "Person",
+                name: SITE_AUTHOR,
+                url: `${SITE_URL}/`,
+              },
+              isPartOf: {
+                "@type": "CollectionPage",
+                name: `${SITE_NAME} Works`,
+                url: `${SITE_URL}/works/`,
+              },
+            }}
+          />
           <header className="mb-10 md:mb-16">
             <Link
               href="/works/"

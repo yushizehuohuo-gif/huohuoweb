@@ -1,5 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Noto_Sans_SC, Space_Grotesk } from "next/font/google";
+import StructuredData from "@/components/structured-data";
+import {
+  SITE_AUTHOR,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+  SOCIAL_IMAGE,
+} from "@/lib/site";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -24,13 +33,14 @@ const notoSansSc = Noto_Sans_SC({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://yushizehuohuo-gif.github.io/huohuoweb/"),
+  metadataBase: new URL(`${SITE_URL}/`),
   title: {
-    default: "HuoHuoOvO",
-    template: "%s | HuoHuoOvO",
+    default: SITE_TITLE,
+    template: `%s | ${SITE_NAME}`,
   },
-  applicationName: "HuoHuoOvO",
-  creator: "YUSHIZE",
+  applicationName: SITE_NAME,
+  creator: SITE_AUTHOR,
+  authors: [{ name: SITE_AUTHOR, url: SITE_URL }],
   category: "portfolio",
   keywords: [
     "HuoHuoOvO",
@@ -43,8 +53,22 @@ export const metadata: Metadata = {
     "visual system",
     "field notes",
   ],
-  description:
-    "YUSHIZE（火火）的个人网站：游戏社区与内容工作、AI 工作流、视觉实验与个人写作。",
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    type: "website",
+    locale: "zh_CN",
+    url: `${SITE_URL}/`,
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [SOCIAL_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [{ url: SOCIAL_IMAGE.url, alt: SOCIAL_IMAGE.alt }],
+  },
 };
 
 export const viewport: Viewport = {
@@ -64,6 +88,36 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <StructuredData
+          data={[
+            {
+              "@context": "https://schema.org",
+              "@type": "Person",
+              "@id": `${SITE_URL}/#person`,
+              name: SITE_AUTHOR,
+              alternateName: ["火火", SITE_NAME],
+              url: `${SITE_URL}/`,
+              knowsAbout: [
+                "游戏社区",
+                "内容运营",
+                "玩家反馈",
+                "AI 工作流",
+                "视觉系统",
+              ],
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              "@id": `${SITE_URL}/#website`,
+              url: `${SITE_URL}/`,
+              name: SITE_NAME,
+              alternateName: SITE_TITLE,
+              description: SITE_DESCRIPTION,
+              inLanguage: ["zh-CN", "en"],
+              author: { "@id": `${SITE_URL}/#person` },
+            },
+          ]}
+        />
         <script
           id="html-js-class"
           dangerouslySetInnerHTML={{

@@ -29,16 +29,16 @@ export default function SiteNav() {
   return (
     <header className="site-topbar fixed inset-x-0 top-0 z-20 px-5 py-5 sm:px-8 md:px-10 lg:px-12">
       <a className="skip-link" href="#main-content">
-        Skip to content
+        跳到正文
       </a>
       <nav
-        aria-label="Primary navigation"
+        aria-label="主导航"
         className="grid grid-cols-[1fr_auto_1fr] items-start gap-4 font-display text-xs leading-none text-muted"
       >
         <Link
           href="/"
           className="site-topbar-link inline-flex justify-self-start text-ink"
-          aria-label="HuoHuoOvO home"
+          aria-label="HuoHuoOvO 首页"
         >
           HuoHuo/
         </Link>
